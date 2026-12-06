@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 2,
+  "requires": ["response-conditions"],
+  "permissions": {
+    "network": ["config.baseUrl"],
+    "readSelectedFile": true,
+    "deleteUploadedFile": false
+  },
+  "config": [
+    {
+      "key": "baseUrl",
+      "label": "服务地址",
+      "type": "text",
+      "role": "endpoint",
+      "required": true,
+      "default": "https://img.remit.ee",
+      "hint": "Remit.ee 站点地址，保持默认即可"
+    },
+    {
+      "key": "fingerprint",
+      "label": "浏览器指纹（一般不用改）",
+      "type": "text",
+      "required": true,
+      "default": "v1:4a5464e0f57ddbfa9a73ba891ab3021860354e9b6fd95a4889271024668cbc88",
+      "hint": "上传接口要求携带浏览器指纹请求头，默认值可直接使用。若提示「上传过于频繁」，可在浏览器打开 img.remit.ee，按 F12 → 网络，上传一张图，找到 /api/upload 请求，复制 x-upload-fingerprint 的值填入此处。"
+    }
+  ],
+  "upload": {
+    "method": "POST",
+    "url": "${normalizeBaseUrl(config.baseUrl)}/api/upload",
+    "headers": {
+      "Accept": "application/json",
+      "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36",
+      "Origin": "${normalizeBaseUrl(config.baseUrl)}",
+      "Referer": "${normalizeBaseUrl(config.baseUrl)}/",
+      "x-upload-fingerprint": "${config.fingerprint}"
+    },
+    "body": {
+      "type": "multipart",
+      "fileField": "file",
+      "fields": {}
+    },
+    "response": {
+      "successStatuses": [200],
+      "success": {
+        "path": "success",
+        "equals": true
+      },
+      "errorMessage": "message",
+      "errorCode": "errorCode",
+      "url": "directUrl"
+    },
+    "errors": {
+      "400": "请求被拒绝：指纹头无效（UPLOAD_FINGERPRINT_INVALID）或文件校验未通过，请检查浏览器指纹字段与文件",
+      "403": "上传被拒绝：缺少有效的浏览器指纹（UPLOAD_FINGERPRINT_REQUIRED），或站点已限制程序上传，请按字段说明更新指纹",
+      "413": "文件超过站点大小限制（单文件 20MB），请压缩后重试",
+      "429": "请求过于频繁，请稍后再试"
+    }
+  }
+}
