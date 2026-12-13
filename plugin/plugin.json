@@ -4,7 +4,7 @@
   "entry": "uploader.json",
   "id": "io.github.alnitak44.picora.remit-ee",
   "name": "Remit.ee 图床",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Remit.ee 免费图床（img.remit.ee）适配：无需注册，单文件最大 20MB，支持图片、PDF 与视频。",
   "author": "Alnitak44",
   "homepage": "https://img.remit.ee",

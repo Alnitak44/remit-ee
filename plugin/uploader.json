@@ -2,20 +2,11 @@
   "schemaVersion": 2,
   "requires": ["response-conditions"],
   "permissions": {
-    "network": ["config.baseUrl"],
+    "network": ["img.remit.ee"],
     "readSelectedFile": true,
     "deleteUploadedFile": false
   },
   "config": [
-    {
-      "key": "baseUrl",
-      "label": "服务地址",
-      "type": "text",
-      "role": "endpoint",
-      "required": true,
-      "default": "https://img.remit.ee",
-      "hint": "Remit.ee 站点地址，保持默认即可"
-    },
     {
       "key": "fingerprint",
       "label": "浏览器指纹（一般不用改）",
@@ -27,12 +18,12 @@
   ],
   "upload": {
     "method": "POST",
-    "url": "${normalizeBaseUrl(config.baseUrl)}/api/upload",
+    "url": "https://img.remit.ee/api/upload",
     "headers": {
       "Accept": "application/json",
       "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36",
-      "Origin": "${normalizeBaseUrl(config.baseUrl)}",
-      "Referer": "${normalizeBaseUrl(config.baseUrl)}/",
+      "Origin": "https://img.remit.ee",
+      "Referer": "https://img.remit.ee/",
       "x-upload-fingerprint": "${config.fingerprint}"
     },
     "body": {
