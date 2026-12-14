@@ -1,4 +1,4 @@
-# picora-plugin-remit-ee
+# remit-ee
 
 [Picora](https://github.com/Alnitak44/Picora) 的 Remit.ee 图床插件源码。
 
